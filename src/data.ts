@@ -1,0 +1,6 @@
+export const categories=['Smartphones','Laptops','Audio','Smartwatches','Gaming','Cameras','Accessories'];
+const photos=['1511707171634-5f897ff02aa9','1496181133206-80ce9b88a853','1505740420928-5e560c06d30e','1523275335684-37898b6baf30','1606144042614-b2417e99c4e3','1516035069371-29a1b244cc32','1527814050087-3793815479db'];
+export const image=(i:number)=>`https://images.unsplash.com/photo-${photos[i]}?auto=format&fit=crop&w=800&q=80`;
+const names=[['iPhone 16','Galaxy S24','OnePlus 13'],['MacBook Air','ASUS Zenbook','Dell Inspiron'],['Sony Wireless Headphones','JBL Headphones','Studio Headphones'],['Apple Watch','Galaxy Watch','Fitness Watch'],['PlayStation 5','Gaming Console','Gaming Controller'],['Sony Alpha','Canon EOS','Nikon Camera'],['Wireless Mouse','Ergonomic Mouse','Travel Mouse']];
+const prices=[[79900,64999,59999],[99900,74999,55999],[24990,4999,8999],[39900,24999,4999],[54990,39990,5990],[89990,59990,74990],[1499,2499,999]];
+export const products=names.flatMap((group,i)=>group.map((name,j)=>({id:i*3+j+1,name,category:categories[i],price:prices[i][j],image:image(i),rating:4.2+j*.2, oldPrice:Math.round(prices[i][j]*1.18/100)*100, brand:name.split(" ")[0], stock: 5+j*4})));export type Product=typeof products[number];
